@@ -91,6 +91,8 @@ uploaded_file = st.file_uploader("Choose an image file", type=["jpg", "jpeg", "p
 if uploaded_file:
     # Display uploaded image with animation
     image = Image.open(uploaded_file)
+    if image.mode != "RGB":
+        image = image.convert("RGB")
     st.image(image, caption="Uploaded Image", use_container_width=True)
     # Show loading progress bar
     with st.spinner("Processing image..."):
