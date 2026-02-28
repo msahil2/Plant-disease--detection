@@ -48,14 +48,14 @@ class_names = {
     'Tomato___healthy': 37
 }
 # Function to preprocess the image
-def preprocessing_image(image):
+def prepare_image_for_preprocessing(image):
     image = image.resize((256, 256))  
     image = np.array(image) / 255.0  # Normalize pixel values
     image = image.astype('float32')  
     image = np.expand_dims(image, axis=0)  # Add batch dimension
     return image
 # Streamlit app interface
-st.title("Plant_Disease_Detection")
+st.title("Plant_Disease_Detection_through_leaves")
 # Custom CSS for the layout
 st.markdown("""
     <style>
@@ -84,7 +84,7 @@ st.markdown("""
         }
     </style>
 """, unsafe_allow_html=True)
-st.markdown('<p class="title">Plant_Disease_Detection</p>', unsafe_allow_html=True)
+st.markdown('<p class="title">Plant_Disease_Detection_through_leaves</p>', unsafe_allow_html=True)
 st.markdown('<p class="description">Upload an image of a plant leaf to detect the disease.</p>', unsafe_allow_html=True)
 # File uploader widget
 uploaded_file = st.file_uploader("Choose an image file", type=["jpg", "jpeg", "png"])
@@ -96,7 +96,7 @@ if uploaded_file:
     with st.spinner("Processing image..."):
         time.sleep(2)  # Simulate some delay while processing the image
         # Preprocess the image
-        processed_image = preprocessing_image(image)
+        processed_image = prepare_image_for_preprocessing(image)
         # Show progress bar while model is predicting
         progress_bar = st.progress(0)
         for i in range(100):
